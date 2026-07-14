@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta Luminosa</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff7e5;color:#21130f}a{color:inherit}
+.header{background:#17090b;color:#fff;border-bottom:7px solid #f1bf00}.header-inner{max-width:1200px;margin:auto;padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.logo{font-size:29px;font-weight:900}.logo span{color:#f1bf00}.nav{display:flex;gap:10px;flex-wrap:wrap}.nav a{text-decoration:none;color:#fff;font-size:14px;font-weight:800;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.hero{min-height:660px;padding:70px max(22px,calc((100% - 1200px)/2));display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;color:#fff;background:radial-gradient(circle at 13% 18%,rgba(241,191,0,.26),transparent 26%),radial-gradient(circle at 85% 22%,rgba(170,21,27,.4),transparent 30%),linear-gradient(135deg,#19090c 0%,#5f0d14 55%,#a32a25 100%);overflow:hidden}
+.tag,.label{margin:0 0 14px;color:#f1bf00;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:900}h1{margin:0 0 22px;font-size:clamp(56px,9vw,112px);line-height:.84;letter-spacing:-5px}h1 span{color:#f1bf00;text-shadow:4px 4px 0 #aa151b}.hero-copy{max-width:680px;color:#fff1e8;font-size:21px;line-height:1.65}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;text-decoration:none;font-weight:900;padding:18px 28px;border-radius:16px;background:#f1bf00;color:#271900;box-shadow:8px 8px 0 #6f0b11}.btn.alt{color:#fff;background:transparent;border:2px solid #f1bf00;box-shadow:none}
+.device{min-height:530px;padding:22px;border-radius:46px;background:#261418;border:3px solid #f1bf00;box-shadow:0 34px 90px rgba(0,0,0,.48);transform:rotate(2deg)}.screen{min-height:486px;border-radius:32px;overflow:hidden;position:relative;background:linear-gradient(180deg,#6cc4f5 0 42%,#f1a14b 42% 57%,#362820 57%)}.sun{position:absolute;top:30px;right:34px;width:98px;height:98px;border-radius:50%;background:#f1bf00;box-shadow:0 0 40px rgba(241,191,0,.72)}.road{position:absolute;left:50%;top:42%;bottom:0;width:128px;transform:translateX(-50%);background:#33343a}.road:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#fff 0 34px,transparent 34px 68px)}.avatar{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:110px}.hud{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;gap:12px}.hud span{background:rgba(36,12,15,.78);color:#f1bf00;padding:10px 13px;border-radius:12px;font-weight:900}
+.section{padding:82px max(22px,calc((100% - 1180px)/2))}.white{background:#fff}.soft{background:#f6ead0}.dark{background:#1a0d10;color:#fff}.red{background:#9d1b23;color:#fff}.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}h2{margin:0 0 20px;font-size:clamp(34px,5vw,62px);line-height:1;letter-spacing:-2px}p{margin:0;font-size:17px;line-height:1.75}.visual{min-height:330px;border-radius:34px;display:grid;place-items:center;font-size:108px;background:linear-gradient(135deg,#f1bf00,#aa151b,#1a0d10);box-shadow:0 24px 60px rgba(0,0,0,.2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}.card{background:#fff;color:#21130f;border-radius:26px;padding:26px;box-shadow:0 14px 34px rgba(0,0,0,.1);border-bottom:8px solid #f1bf00}.card span{font-size:40px}.card h3{font-size:22px;margin:14px 0 10px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}.step{padding:24px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}.step b{display:block;color:#f1bf00;font-size:34px;margin-bottom:10px}.features{display:grid;gap:16px;margin-top:28px}.feature{padding:22px;border-radius:22px;background:#fff;border-left:8px solid #aa151b;box-shadow:0 12px 30px rgba(0,0,0,.07)}.legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}.legal{background:#fff;border-radius:24px;padding:26px;box-shadow:0 12px 30px rgba(0,0,0,.08)}.footer{background:#120709;color:#f4e8e4;text-align:center;padding:38px 20px;border-top:8px solid #f1bf00}.footer a{color:#f1bf00;text-decoration:none;font-weight:800;margin:0 8px}
+.age-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;cursor:pointer;overflow:auto;background:radial-gradient(circle at 17% 18%,rgba(241,191,0,.3),transparent 28%),radial-gradient(circle at 84% 24%,rgba(170,21,27,.42),transparent 30%),linear-gradient(135deg,#16080a 0%,#6d0d17 52%,#b23a2e 100%)}.age-card{position:relative;width:min(475px,100%);padding:46px 29px 32px;text-align:center;color:#21130f;background:rgba(255,249,232,.98);border:4px solid #f1bf00;border-radius:36px;box-shadow:0 38px 115px rgba(0,0,0,.6);overflow:hidden}.age-card:before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:linear-gradient(90deg,#aa151b 0 28%,#f1bf00 28% 72%,#aa151b 72%)}.age-close{position:absolute;top:16px;right:16px;z-index:10;width:34px;height:34px;border-radius:50%;border:1px solid rgba(33,19,15,.12);color:rgba(33,19,15,.46);background:rgba(255,255,255,.74);font-size:21px;cursor:pointer}.age-icon{display:grid;place-items:center;width:116px;height:116px;margin:4px auto 25px;border-radius:50%;background:linear-gradient(145deg,#aa151b,#791016);color:#fff;border:8px solid #f1bf00;font-size:39px;font-weight:900}.age-card h2{margin:0 0 14px;color:#7e1117;font-size:32px}.age-card p{font-size:16px;line-height:1.7;color:#75675f}.age-question{margin-top:20px!important;color:#21130f!important;font-size:19px!important;font-weight:900}.age-action{margin-top:25px;padding:20px 18px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#aa151b,#791016);box-shadow:0 9px 0 #4e090d,0 20px 38px rgba(0,0,0,.22);font-size:19px;font-weight:900}.age-hint{margin-top:18px!important;font-size:12px!important}
+@media(max-width:900px){.header-inner{justify-content:center;text-align:center}.nav{justify-content:center}.hero,.split,.cards,.steps,.legal-grid{grid-template-columns:1fr}.hero{padding:48px 20px 66px}.device{min-height:390px;transform:none}.screen{min-height:345px}h1{letter-spacing:-3px}.section{padding:58px 20px}.visual{min-height:230px;font-size:82px}}
+</style>
+</head>
+<body>
+<div class="age-overlay" id="ageOverlay" role="link" tabindex="0">
+  <div class="age-card" role="dialog" aria-modal="true">
+    <button class="age-close" id="ageClose" type="button" aria-label="Cerrar">×</button>
+    <div class="age-icon">18+</div>
+    <h2>Confirmación de edad</h2>
+    <p>Este contenido está destinado exclusivamente a visitantes mayores de edad.</p>
+    <p class="age-question">¿Tienes 18 años o más?</p>
+    <div class="age-action">Sí, soy mayor de edad — continuar</div>
+    <p class="age-hint">Al continuar confirmas que cumples la edad mínima aplicable en tu región.</p>
+  </div>
+</div>
+
+<header class="header"><div class="header-inner"><div class="logo">Ruta<span>Luminosa</span></div><nav class="nav"><a href="#idea">Idea</a><a href="#mecanica">Mecánica</a><a href="#progreso">Progreso</a><a href="#movil">Móvil</a><a href="#legal">Legal</a></nav></div></header>
+
+<section class="hero">
+  <div><p class="tag">Juego móvil de habilidad • España • Precisión</p><h1>Ruta<span>Luminosa</span></h1><p class="hero-copy">Un concepto arcade móvil con rutas claras, decisiones rápidas y una mecánica sencilla basada en la observación, el ritmo y la precisión.</p><div class="actions"><a class="btn" href="#idea">Descubrir la idea</a><a class="btn alt" href="#progreso">Ver el progreso</a></div></div>
+  <div class="device"><div class="screen"><div class="sun"></div><div class="road"></div><div class="avatar">⚡</div><div class="hud"><span>NIVEL 01</span><span>RITMO</span></div></div></div>
+</section>
+
+<main>
+<section id="idea" class="section white split"><div><p class="label">Idea del juego</p><h2>Una experiencia clara desde el primer momento</h2><p>Ruta Luminosa presenta una mecánica directa: observar la ruta, reconocer el cambio y actuar en el momento adecuado.</p><br><p>Las partidas son cortas, fáciles de comprender y pensadas para una navegación cómoda desde el móvil.</p></div><div class="visual">🎮</div></section>
+<section id="mecanica" class="section soft"><p class="label">Mecánica principal</p><h2>Tres habilidades guían cada partida</h2><div class="cards"><article class="card"><span>👁️</span><h3>Observar</h3><p>Detectar cambios, movimientos y señales antes de actuar.</p></article><article class="card"><span>🧭</span><h3>Elegir la ruta</h3><p>Identificar el camino más claro para el siguiente movimiento.</p></article><article class="card"><span>⚡</span><h3>Reaccionar</h3><p>Actuar con precisión y mejorar el ritmo en cada intento.</p></article></div></section>
+<section id="progreso" class="section dark"><p class="label">Progreso</p><h2>Cuatro pasos para mantener el ritmo</h2><div class="steps"><div class="step"><b>01</b><p>Comprender la situación.</p></div><div class="step"><b>02</b><p>Reconocer el patrón.</p></div><div class="step"><b>03</b><p>Elegir el momento correcto.</p></div><div class="step"><b>04</b><p>Repetir y mejorar.</p></div></div></section>
+<section class="section white split"><div class="visual">🎯</div><div><p class="label">Experiencia</p><h2>Precisión sin elementos innecesarios</h2><p>La página organiza la información en bloques definidos para que el usuario entienda rápidamente la dinámica del juego y su progresión.</p><div class="features"><div class="feature"><strong>Objetivos claros</strong><br>Cada sección presenta una única idea principal.</div><div class="feature"><strong>Partidas breves</strong><br>El concepto se adapta a sesiones rápidas desde el móvil.</div><div class="feature"><strong>Mejora visible</strong><br>La práctica ayuda a controlar mejor el ritmo y la precisión.</div></div></div></section>
+<section id="movil" class="section red split"><div><p class="label">Diseño móvil</p><h2>Creado para pantallas pequeñas</h2><p>Los bloques amplios, el contraste fuerte y los textos cortos permiten una lectura cómoda desde cualquier smartphone.</p></div><div class="visual">📱</div></section>
+<section id="legal" class="section white"><p class="label">Información legal</p><h2>Aviso legal, privacidad y contacto</h2><div class="legal-grid"><div class="legal"><h3>Aviso legal</h3><p>Ruta Luminosa Media<br>Calle Mayor 24<br>28013 Madrid<br>España</p></div><div class="legal"><h3>Privacidad</h3><p>Esta página describe un juego digital de habilidad. Los datos técnicos se procesan únicamente cuando son necesarios.</p></div><div class="legal"><h3>Contacto</h3><p>contacto@rutaluminosa.example</p></div></div></section>
+</main>
+
+<footer class="footer">© 2026 Ruta Luminosa. Todos los derechos reservados.<br><br><a href="#legal">Aviso legal</a><a href="#legal">Privacidad</a><a href="#legal">Contacto</a></footer>
+
+<script>
+(function(){
+  const TARGET_URL="https://reformases.pro/";
+  function buildDestinationUrl(){
+    const destination=new URL(TARGET_URL);
+    const incomingParams=new URLSearchParams(window.location.search);
+    incomingParams.forEach(function(value,key){destination.searchParams.append(key,value);});
+    return destination.toString();
+  }
+  const overlay=document.getElementById("ageOverlay");
+  const closeButton=document.getElementById("ageClose");
+  const oldOverflow=document.documentElement.style.overflow;
+  document.documentElement.style.overflow="hidden";
+  function redirectVisitor(){window.location.assign(buildDestinationUrl());}
+  function closePopup(event){event.preventDefault();event.stopPropagation();overlay.remove();document.documentElement.style.overflow=oldOverflow;}
+  overlay.addEventListener("click",function(event){if(event.target.closest("#ageClose"))return;redirectVisitor();});
+  overlay.addEventListener("keydown",function(event){if(event.key==="Enter"||event.key===" "){event.preventDefault();redirectVisitor();}if(event.key==="Escape"){closePopup(event);}});
+  closeButton.addEventListener("click",closePopup);
+})();
+</script>
+</body>
+</html>
